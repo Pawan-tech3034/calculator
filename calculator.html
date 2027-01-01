@@ -55,7 +55,7 @@
   .fn:hover { background:rgba(94,234,212,.22); }
   .op { background:rgba(45,212,191,.22); color:#ccfbf1; }
   .op:hover { background:rgba(45,212,191,.34); }
-  .eq { background:#2dd4bf; color:#04211b; font-weight:700; box-shadow:0 10px 26px rgba(45,212,191,.35); }
+  .eq { background:#2dd4bf; color:#04211b; font-weight:700; box-shadow:0 10px 26px rgba(45,212,191,.35); grid-column: 1/-1;}
   .eq:hover { background:#5eead4; }
   .hint { text-align:center; font-size:11px; color:rgba(255,255,255,.35); margin-top:16px; position:relative; }
   @media (prefers-reduced-motion: reduce) { .key { transition:none; } }
@@ -133,14 +133,29 @@ function backspace(){
   render();
 }
 function percent(){ if (current!=='Error'){ current=fmt(parseFloat(current)/100); render(); } }
+function squareRoot(){
+  if (current !== 'Error') {
+    const number = parseFloat(current);
+
+    if (number < 0) {
+      current = 'Error';
+    } else {
+      current = fmt(Math.sqrt(number));
+    }
+
+    justEvaluated = true;
+    render();
+  }
+}
 function toggleSign(){ if (current!=='0' && current!=='Error'){ current = current.startsWith('-') ? current.slice(1) : '-'+current; render(); } }
 
 const KEYS = [
-  ['AC','fn',clearAll],['⌫','fn',backspace],['%','fn',percent],['÷','op',()=>setOperator('÷')],
-  ['7','num',()=>inputDigit('7')],['8','num',()=>inputDigit('8')],['9','num',()=>inputDigit('9')],['×','op',()=>setOperator('×')],
-  ['4','num',()=>inputDigit('4')],['5','num',()=>inputDigit('5')],['6','num',()=>inputDigit('6')],['−','op',()=>setOperator('−')],
-  ['1','num',()=>inputDigit('1')],['2','num',()=>inputDigit('2')],['3','num',()=>inputDigit('3')],['+','op',()=>setOperator('+')],
-  ['±','num',toggleSign],['0','num',()=>inputDigit('0')],['.','num',inputDot],['=','eq',()=>evaluate(true)],
+  ['AC','fn',clearAll], ['⌫','fn',backspace], ['%','fn',percent], ['√','fn',squareRoot],
+  ['7','num',()=>inputDigit('7')], ['8','num',()=>inputDigit('8')], ['9','num',()=>inputDigit('9')], ['÷','op',()=>setOperator('÷')],
+  ['4','num',()=>inputDigit('4')], ['5','num',()=>inputDigit('5')], ['6','num',()=>inputDigit('6')], ['×','op',()=>setOperator('×')],
+  ['1','num',()=>inputDigit('1')], ['2','num',()=>inputDigit('2')], ['3','num',()=>inputDigit('3')], ['−','op',()=>setOperator('−')],
+  ['±','num',toggleSign], ['0','num',()=>inputDigit('0')], ['.','num',inputDot], ['+','op',()=>setOperator('+')],
+  ['=','eq',()=>evaluate(true)],
 ];
 const keysEl = document.getElementById('keys');
 KEYS.forEach(([label,type,fn])=>{

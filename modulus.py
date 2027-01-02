@@ -1,2 +1,2 @@
-def mod(a,b):
-    return a%b
+def Modulus(a,b):
+    return a % b

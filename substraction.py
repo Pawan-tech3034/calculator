@@ -1,3 +1,4 @@
-def subtract(a, b):
-    print("Performing subtraction")
-    return a - b
+def substract(a,b):
+    return a-b
+
+print(substract(5,3))
